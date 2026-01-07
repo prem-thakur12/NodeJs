@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+
+  </style>
+</head>
+<body>
+  <input type="text" placeholder="write anything">
+  <h1>Characters :  <span>0</span></h1> 
+  <!-- <h1>Total Charcters :  <span>0</span></h1> -->
+   
+   <script>
+    let inp = document.querySelector("input");
+let span = document.querySelector("span");
+inp.addEventListener("input", function(){
+  span.textContent = inp.value.length;
+  // span.textContent = 20-inp.value.length;
+  // let left = 20 - inp.value.length;
+  //     span.textContent = left;
+  // if(left < 0){
+  //   span.style.color = "red";
+  // }
+  // else{
+  //   span.style.color = "black";
+  // }
+})
+   </script>
+</body>
+</html>
+
+
