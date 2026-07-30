@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glass Download UI</title>
+    <style>
+      *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    background:linear-gradient(135deg,#6a11cb,#2575fc);
+    overflow:hidden;
+}
+
+/* Floating background circles */
+
+body::before,
+body::after{
+    content:"";
+    position:absolute;
+    border-radius:50%;
+    filter:blur(30px);
+}
+
+body::before{
+    width:250px;
+    height:250px;
+    background:#ffffff33;
+    top:10%;
+    left:15%;
+}
+
+body::after{
+    width:300px;
+    height:300px;
+    background:#00e5ff33;
+    bottom:10%;
+    right:10%;
+}
+
+/* Glass Card */
+
+.glass-card{
+    width:340px;
+    padding:35px;
+    text-align:center;
+    background:rgba(255,255,255,0.15);
+    border:1px solid rgba(255,255,255,0.3);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    border-radius:25px;
+    box-shadow:
+        0 8px 32px rgba(0,0,0,.25);
+    color:#fff;
+}
+
+.icon{
+    width:70px;
+    height:70px;
+    margin:auto;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:35px;
+    border-radius:50%;
+
+    background:rgba(255,255,255,.2);
+    margin-bottom:20px;
+}
+
+h2{
+    margin-bottom:8px;
+    font-size:26px;
+}
+
+p{
+    opacity:.8;
+    margin-bottom:25px;
+}
+
+/* Progress Bar */
+
+.progress-box{
+    width:100%;
+    height:12px;
+    background:rgba(255,255,255,.2);
+    border-radius:50px;
+    overflow:hidden;
+    margin-bottom:12px;
+}
+
+.progress{
+    width:0%;
+    height:100%;
+    border-radius:50px;
+    background:linear-gradient(
+        90deg,
+        #00ffd5,
+        #00b4ff
+    );
+    animation:loading 2s ease-in-out infinite alternate;
+}
+
+/* @keyframes loading{
+
+    from{
+        width:55%;
+    }
+
+    to{
+        width:78%;
+    }
+
+} */
+
+.percent{
+    display:block;
+    margin-bottom:25px;
+    font-size:20px;
+    font-weight:bold;
+}
+
+/* Button */
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    outline:none;
+    cursor:pointer;
+    border-radius:40px;
+    background:rgba(255,255,255,.25);
+    color:#fff;
+    font-size:17px;
+    font-weight:bold;
+    backdrop-filter:blur(10px);
+    transition:.3s;
+}
+
+button:hover{
+    background:#ffffff;
+    color:#2575fc;
+    transform:translateY(-3px);
+}
+    </style>
+</head>
+<body>
+
+<div class="glass-card">
+    <div class="icon">⬇</div>
+
+    <h2>Downloading...</h2>
+
+    <!-- <p>simulation_ui.zip</p> -->
+
+    <div class="progress-box">
+        <div class="progress"></div>
+    </div>
+
+    <span class="percent">0%</span>
+
+    <!-- <button>Download</button> -->
+</div>
+
+<script>
+  let count = 0;
+  // let seconds = 20;
+  let progress = document.querySelector(".progress")
+  let percent = document.querySelector(".percent")
+  setInterval(function () {
+    if(count<100){
+      count++;
+      progress.style.width = `${count}%`;
+      percent.textContent = `${count}%`;
+    }
+    else{
+      document.querySelector("h2").textContent="Downloaded.";
+      clearInterval(intv);
+    }
+  }, 10);
+
+</script>
+</body>
+</html>
