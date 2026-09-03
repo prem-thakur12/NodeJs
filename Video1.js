@@ -4,9 +4,36 @@
 -> The dead zone = utna area jitne me js ko pta hai ki variable exist krta h par vo aapko value nahi de skta(matlb initialize baad me kiya gya hai)
 
 ->Hoisting = ek variable ko jab js me banate h to vo variable do hisso me tootta hai or uska declare part uper chla jata h or uska initialization part niche reh jata hai.
-var -> hoist -> undefined
-let -> hoist -> X
-const -> hoist -> X 
+a) var
+var -> hoist -> undefined 
+Function-scoped (or globally scoped if declared outside a function).
+Can be redeclared and updated.
+Hoisted (moved to the top of scope) but initialized with undefined.
+Ex: var name = "John";
+    var name = "Doe"; // Redeclaration allowed
+    console.log(name); // Output: Doe
+
+b) let (ES6+)
+let -> hoist -> X 
+Block-scoped (only accessible inside {} where declared).
+Can be updated but not redeclared in the same scope.
+Hoisted but not initialized (accessing before declaration causes an error).
+Ex: let age = 25;
+    age = 26; // Allowed
+    let age = 30; ❌ Error: Cannot redeclare
+    console.log(age); // Output: 26
+
+c) const (ES6+)
+const -> hoist -> X                       
+Block-scoped.
+Must be initialized at declaration.
+Cannot be updated or redeclared (but objects/arrays can have their contents changed).
+Ex: const PI = 3.1416;
+    PI = 3.14; ❌ Error
+    const person = { name: "Alice" };
+    person.name = "Bob"; // Allowed (object properties can change)
+    console.log(person.name); // Output: Bob
+
 */
 
 /* Chapter-2(Datatypes Typesystem)
@@ -35,7 +62,7 @@ a=null;
 /* Chapter-3(Operators)
 special symbols or keywords in JavaScript used to perform operations on values`r` (operands).
 Arithmatic -> + - / * % **
-Comprison -> = == === != !== >= < >
+Comparison -> = == === != !== >= < >
 Logical -> && || !
 Assignment -> = += -= *= /= %=
 Unary -> + - ! typeof ++ --
@@ -90,7 +117,7 @@ code turant na chale jab hum chlana chahe tab chle.
 -> default function
 We can give direct value to the perimeters like as
 function prem(a=1,b=2)
--> Rest function (...)=convert valuew into array
+-> Rest function (...)=convert value into array
 -> Early return function
 -> First class function-functions ko values ki trh treat kr skte hai
 -> Higher order function-(HOF) is a function that either:
@@ -105,12 +132,12 @@ aisa fn ko bahar ki value(output) ko badal de
 ->IIFE(immediately ivoked function expression)
 jo fn turant chle bina call kre
 (function (){
-console,log("heyprem");
+console.log("heyprem");
 })();
 ->Hoisting-In JavaScript, hoisting is the behavior where variable, function, and class declarations are moved to the top of their scope (global or function scope) during the compilation phase, before the code is executed.
 However, only the declarations are hoisted, not the initializations (assignments).
-ban ne pehle hum us chij ko use kr skte hai
-function expression me ye chij nhi hogi only allowed in tatements,,jaise
+banne se pehle hum us chij ko use kr skte hai
+function expression me ye chij nhi hogi only allowed in statements,,jaise
 abcd();
 
 
@@ -127,29 +154,31 @@ let multiply =(a,b)=> {
 }
 Qn) What does the ...operator mean?
 ans) function abcd(a,b,c,...val){
-console.log(a,b,c,vl);
+console.log(a,b,c,val);
 }
 abcd(1,2,3,4,5,6);
 output= 1,2,3,[4,5,6]
-Qn) What doesit mean when we say "functions are first-class citizens"?
+Qn) What does it mean when we say "functions are first-class citizens"?
 ans) Functions are treated like values.
 */
 
 /* Chapter-7(Arrays)
+Linear collection of things.
 An array is a special type of object used to store multiple values in a single variable.
 Creates,,Access,, modify
 -> Array methods:-
 let arr = [1,2,3,4,5];
-1.push - arr.push(40)       // [1,2,3,4,5,40]
-2.pop - arr.pop()           // [1,2,3,4]
-3.shift - arr.shift         // [2,3,4,5]
-4.unshift - arr.unshift(0)  // [0,1,2,3,4,5]
-5.splice - arr.splice(2,2)  // [1,2,5]
+1.push - arr.push(40)       // [1,2,3,4,5,40]  Adds elements to the end
+2.pop - arr.pop()           // [1,2,3,4]       Removes the last element
+3.shift - arr.shift() +      // [2,3,4,5]       Removes the first element
+4.unshift - arr.unshift(0)  // [0,1,2,3,4,5]   Adds elements to the start
+5.splice - arr.splice(2,2)  // [0,1,4,5]         Adds/removes elements at a specific index and return an array
 6.slice - arr.slice(0,3)    gives new array[0,1,2]
 7.Reverse - arr.reverse();  reverse the array
-8.sort - let sr=arr.sort(function (a.b){
+8.sort - let sr=arr.sort(function (a,b){
 return a-b; // Arranged in ascending/deceding order
 });
+
 -> Iteration methods
 let arr = [11,62,3,4,25];
 
@@ -186,7 +215,7 @@ let any = arr.some(function(val){
 return val>30;
 }) o/p = true
 
-// 7.every() - return value after chceking all indexes 
+// 7.every() - return value after checking all indexes 
 and give values in boolean true/false
 let eve = arr.every(function(val){
 return val > 30;
@@ -194,8 +223,9 @@ return val > 30;
 
 -> Destructuring - assign name to the values  
 let arr = [1,2,3,4,5];
-let [a,b, ,c] = arr;
-o/p -> a =1 b=2 c=4
+let [a,b, ,d] = arr;
+o/p -> a =1 b=2 d=4
+
 -> spread operator - like as rest operator [...arr]
 Qn)create an array with 3 fruits and prints the second
 add mango at last and pineapple at first
@@ -376,3 +406,6 @@ let obj = {
   [key]:"admin",
 };
 */
+let name = prompt("plz enter your name");
+let age = prompt("plz enetr your age");
+alert(`${name} is ${age} years old.`);

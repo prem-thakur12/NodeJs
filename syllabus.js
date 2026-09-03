@@ -10,14 +10,14 @@
 // Arrays
 // Objects
 
-// // Video 2 (7 Hours)
+// // Video 2 (7 Hours) 5 Chapters
 // The DOM Manipulation
 // Events And Event Handling
 // Form And Form Validation
-// Timers And INterval
+// Timers And Interval
 // localStorage,SessionStorage,And Cookies
 
-// // Video 3 (4 Hours)
+// // Video 3 (4 Hours) 5 Chapters
 // Scope, Execution context, Closure
 // The this keyword
 // Object-Oriented JavaScript

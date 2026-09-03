@@ -179,8 +179,8 @@ elem.style.fontSize = "18px";
 
 Browser me page parr koi bhi harkat karo event raise ho jayega.
 Event listner ka mtlv hai apne koi action ka reaction diya
-element.addEventListener("event name", function(){
-   
+element.addEventListener("eventname", function(){
+   ////
 })
 
 *Event Binding: addEventListener, removeEventListener
